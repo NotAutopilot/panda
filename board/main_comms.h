@@ -59,9 +59,9 @@ static int get_health_pkt(void *dat) {
 
   health->controls_allowed_sp_pkt = (uint8_t)(((safety.controls_allowed || safety.controls_allowed_lateral) ? 1U : 0U) | (safety.controls_allowed ? 2U : 0U));
 
-  health->steering_control_inhibited_pkt = steering_control_inhibited;
-  health->stock_cc_reengage_counter_pkt = stock_cc_reengage_counter;
-  health->stock_cc_reengage_confirmed_pkt = stock_cc_reengage_confirmed;
+  health->steering_control_inhibited_pkt = safety.steering_control_inhibited;
+  health->stock_cc_reengage_counter_pkt = safety.stock_cc_reengage_counter;
+  health->stock_cc_reengage_confirmed_pkt = safety.stock_cc_reengage_confirmed;
 
   return sizeof(*health);
 }
